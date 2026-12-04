@@ -240,7 +240,7 @@ class Downloads:
         check = datetime.datetime.now()
         for _ in range(10):
             filename = f'{country}-{check.strftime("%y%m%d")}.osm.pbf'
-            url = f"https://download.geofabrik.de/europe/{filename}"
+            url = f"https://download.geofabrik.de/europe/{country}/{filename}"
             request_head = requests.head(url, timeout=3, stream=True)
             if request_head.ok:
                 self.downloads[f"geofabrik-{country}"] = {
